@@ -48,16 +48,14 @@ To get started with editing the parsers use the following steps:
 1. Run `uv sync --extra parsers` to install all needed dependencies.
 2. Use `uv run test_parser ZONE_KEY` to test any parser changes, for example `uv run test_parser CA-ON` or `uv run test_parser "DK-DK1->DK-DK2" exchange`.
 
-Note: This requires you to have [Python 3.10][python homepage] and [uv][uv homepage] installed, you can see their respective installation guides here:
+Note: This requires [uv][uv homepage] and [Python 3.10][python homepage]. uv downloads Python 3.10 itself (pinned in `.python-version`) if it is not already installed, so you only need to install Python manually if uv's automatic Python downloads are turned off. Installation guides:
 
-- [Downloading Python][python install guide]
 - [uv installation][uv install guide]
+- [Downloading Python][python install guide]
 
-uv downloads Python 3.10 itself (pinned in `.python-version`) if it is not already installed.
+Some parsers (for example SG, JP-KN and JP-SK) read data from images with [Tesseract OCR][tesseract homepage], and their tests fail with `No such file or directory: 'tesseract'` without it. The Japanese parsers (JP-KN) also need Tesseract's Japanese language data. On Debian or Ubuntu install both with `sudo apt-get install tesseract-ocr tesseract-ocr-jpn`.
 
-Some parsers (for example SG, JP-KN and JP-SK) read data from images with [Tesseract OCR][tesseract homepage], and their tests fail with `No such file or directory: 'tesseract'` without it. On Debian or Ubuntu install it with `sudo apt-get install tesseract-ocr`.
-
-Many parsers need an API token in an environment variable, for example `ENTSOE_TOKEN` for zones that use ENTSO-E (such as DK-DK1) and `RESEAUX_ENERGIES_TOKEN` for FR production. Without it `test_parser` stops with `Environment variable <NAME> not found !`. See the [Create tokens][wiki create tokens] wiki page for how to get each token, then export it before running `test_parser`, for example `export ENTSOE_TOKEN=<your token>`.
+Many parsers need an API token in an environment variable, for example `ENTSOE_TOKEN` for zones that use ENTSO-E (such as DK-DK1) and `RESEAUX_ENERGIES_TOKEN` for FR production. Without it `test_parser` stops with `Environment variable <NAME> not found !`. See the [Create tokens][wiki create tokens] wiki page for how to get each token, then set it in the shell before running `test_parser`. To keep the token out of your shell history, paste it at a prompt instead of typing it into a command, for example `read -rs ENTSOE_TOKEN && export ENTSOE_TOKEN`.
 
 To run the formatting check, the linter and the test suite in one go, run `uv run check`.
 
