@@ -55,7 +55,7 @@ Note: This requires [uv][uv homepage] and [Python 3.10][python homepage]. uv dow
 
 Some parsers (for example SG, JP-KN and JP-SK) read data from images with [Tesseract OCR][tesseract homepage], and their tests fail with `No such file or directory: 'tesseract'` without it. The Japanese parsers (JP-KN) also need Tesseract's Japanese language data. On Debian or Ubuntu install both with `sudo apt-get install tesseract-ocr tesseract-ocr-jpn`.
 
-Many parsers need an API token in an environment variable, for example `ENTSOE_TOKEN` for zones that use ENTSO-E (such as DK-DK1) and `RESEAUX_ENERGIES_TOKEN` for FR production. Without it `test_parser` stops with `Environment variable <NAME> not found !`. See the [Create tokens][wiki create tokens] wiki page for how to get each token, then set it in the shell before running `test_parser`. To keep the token out of your shell history, paste it at a prompt instead of typing it into a command, for example `read -rs ENTSOE_TOKEN && export ENTSOE_TOKEN`.
+Many parsers need an API token in an environment variable, for example `ENTSOE_TOKEN` for zones that use ENTSO-E (such as DK-DK1) and `RESEAUX_ENERGIES_TOKEN` for FR production. Without it `test_parser` stops with `Environment variable <NAME> not found !`. See the [Create tokens][wiki create tokens] wiki page for how to get each token, then set it in the shell before running `test_parser`. To keep the token out of your shell history, paste it at a prompt instead of typing it into a command, for example in Bash or Zsh `read -rs ENTSOE_TOKEN && export ENTSOE_TOKEN`.
 
 To run the formatting check, the linter and the test suite in one go, run `uv run check`.
 
